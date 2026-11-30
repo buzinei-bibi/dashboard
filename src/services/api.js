@@ -17,10 +17,15 @@ const api = {
 }
 
 async function request(endpoint, method, dados = null) {
+    // token do login: vai no cabeçalho para a api saber quem está logado
+    const token = localStorage.getItem("token");
     const config = {
         method: method,
         headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            ...(token && {
+                Authorization: `Bearer ${token}`
+            })
         }
     }
 

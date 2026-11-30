@@ -10,7 +10,8 @@ import {
 } from "react-icons/bs";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import { entrar, estaLogado } from "../../services/auth-service";
+import authService from "../../services/auth-service";
+import { useAuth } from "../../contexts/authcontext";
 import { verificarSenha } from "./senha-regras";
 import logo from "../../assets/logo.png";
 
@@ -38,6 +39,8 @@ const Login = () => {
   const location = useLocation();
   // Página que a pessoa tentou abrir antes de ser mandada para o login
   const destino = location.state?.from?.pathname || "/";
+  const { user, validarSessao } = useAuth();
+  const [entrando, setEntrando] = useState(false);
 
   const [credentials, setCredentials] = useState({
     email: "",
@@ -62,7 +65,9 @@ const Login = () => {
     }));
   };
 
-  const handleSubmit = (e) => {
+  // login pela api, igual ao do professor: confere e-mail e senha no banco,
+  // guarda o token, valida a sessão e entra no painel
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setTentouEntrar(true);
 
@@ -71,17 +76,21 @@ const Login = () => {
       return;
     }
 
-    if (!senhaOk) {
-      toast.error("A senha não atende aos requisitos de segurança.");
-      return;
+    setEntrando(true);
+    try {
+      await authService.login(credentials.email.trim(), credentials.senha, lembrar);
+      await validarSessao();
+      toast.success("Login realizado com sucesso!");
+      navigate(destino, { replace: true });
+    } catch (error) {
+      toast.error(error.message);
+    } finally {
+      setEntrando(false);
     }
-
-    entrar(credentials.email.trim(), lembrar);
-    navigate(destino, { replace: true });
   };
 
   // Já logado: não precisa ver o login de novo
-  if (estaLogado()) {
+  if (user) {
     return <Navigate to="/" replace />;
   }
 
@@ -230,7 +239,8 @@ const Login = () => {
           {/* botão login */}
           <button
             type="submit"
-            className="btn-primary flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl"
+            disabled={entrando}
+            className="btn-primary flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl disabled:cursor-wait disabled:opacity-70"
           >
             <BsBoxArrowInRight size={18} />
             Entrar

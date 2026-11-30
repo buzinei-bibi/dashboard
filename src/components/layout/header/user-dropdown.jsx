@@ -3,7 +3,8 @@ import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
 import { BsBoxArrowRight } from 'react-icons/bs'
 import perfil from '../../../assets/perfil.png'
-import { sair, usuarioAtual } from '../../../services/auth-service'
+import { usuarioAtual } from '../../../services/auth-service'
+import { useAuth } from '../../../contexts/authcontext'
 
 // todas as imagens da pasta assets/avatars viram opção de foto de perfil
 // (para adicionar um personagem novo, é só colocar a imagem nessa pasta)
@@ -60,8 +61,11 @@ const UserDropdown = () => {
     return () => document.removeEventListener('keydown', apertouEsc)
   }, [aberto])
 
-  const handleSair = () => {
-    sair()
+  const { logout } = useAuth()
+
+  // encerra a sessão na api e volta para o login
+  const handleSair = async () => {
+    await logout()
     navigate('/login', { replace: true })
   }
 

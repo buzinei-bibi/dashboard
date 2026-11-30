@@ -1,18 +1,12 @@
 import { useState } from 'react'
-import { Navigate, Outlet, useLocation } from 'react-router-dom'
+import { Outlet } from 'react-router-dom'
 import Header from "../components/layout/header/header"
 import Sidebar from "../components/layout/sidebar/sidebar"
-import { estaLogado } from "../services/auth-service"
 
+// quem confere se está logado é o routes/protectedroute.jsx (no app.jsx)
 const MainLayout = () => {
-  const location = useLocation()
   // no celular o menu fica escondido e abre pelo botão ☰ do header
   const [menuAberto, setMenuAberto] = useState(false)
-
-  // Sem login, qualquer página manda para a tela de login
-  if (!estaLogado()) {
-    return <Navigate to="/login" replace state={{ from: location }} />
-  }
 
   return (
     <div className="flex w-full h-dvh overflow-hidden bg-app text-slate-800 dark:text-slate-100 uppercase">

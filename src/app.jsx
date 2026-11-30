@@ -15,6 +15,7 @@ import ProductsForm from "./pages/produtos/products-form";
 import Home from "./pages/home/home";
 import Login from "./pages/login/login";
 import MainLayout from "./pages/mainlayout";
+import ProtectedRoute from "./routes/protectedroute";
 
 function App() {
   return (
@@ -22,7 +23,12 @@ function App() {
           <Routes>
               {/* rota para login */}
             <Route path="/login" element={<Login />} />
-            <Route element={<MainLayout />}>
+            {/* só entra no painel quem tem sessão válida na api */}
+            <Route element={
+              <ProtectedRoute>
+                <MainLayout />
+              </ProtectedRoute>
+            }>
             <Route path="/" element={<Home />} />
             {/* Rotas para Clientes */}
             <Route path="/clientes" element={<ClientsList />} />
