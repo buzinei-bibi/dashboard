@@ -1,5 +1,6 @@
+import { toast } from "react-toastify";
+
 const API_URL = import.meta.env.VITE_API_URL;
-const API_TOKEN = import.meta.env.VITE_API_TOKEN;
 
 const api = {
     get: async (endpoint) => {
@@ -39,6 +40,17 @@ async function request(endpoint, method, dados = null) {
         // Verifica se a resposta é 204 (No content)
         if (response.status === 204) {
             return null;
+        }
+        // Verifica se o token expirou (401 Unauthorized): limpa o login e volta para a tela de entrada
+        if (response.status === 401) {
+            localStorage.removeItem("token");
+            localStorage.removeItem("usuario");
+            sessionStorage.removeItem("usuario");
+            toast.info("Sessão expirada. Faça login novamente.");
+            setTimeout(() => {
+                window.location.href = "/login";
+            }, 2000);
+            return;
         }
         // Organiza a resposta em JSON
         const data = await response.json();

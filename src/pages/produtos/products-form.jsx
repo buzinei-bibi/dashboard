@@ -88,11 +88,12 @@ const ProductsForm = () => {
       }
 
       // Recuperar resposta da API
-      const { status, message } = response;
+      // a mensagem pode vir em "message" (nossa api) ou em "data" (api do professor)
+      const { message, data } = response;
       // Redicionar para lista principal
       navigate("/produtos");
       // Exibir mensagem de sucesso
-      toast.success(message);
+      toast.success(message || (typeof data === "string" ? data : "Salvo com sucesso!"));
     } catch (error) {
       // Exibir mensagem de erro
       toast.error(error.message);
@@ -237,7 +238,7 @@ const ProductsForm = () => {
                             border border-purple-200 dark:border-white/15 text-purple-700 dark:text-purple-200 hover:bg-purple-200/40 dark:hover:bg-white/10
                             "
                 >
-                  Cancelar
+                  cancelar
                 </Button>
               </Link>
 
@@ -247,7 +248,7 @@ const ProductsForm = () => {
                             btn-primary
                         "
               >
-                Enviar
+                enviar
               </Button>
             </div>
           </form>

@@ -80,11 +80,12 @@ const ClientsForm = () => {
       }
 
       // Recuperar resposta da API
-      const { status, message } = response;
+      // a mensagem pode vir em "message" (nossa api) ou em "data" (api do professor)
+      const { message, data } = response;
       // Redicionar para lista principal
       navigate("/clientes");
       // Exibir mensagem de sucesso
-      toast.success(message);
+      toast.success(message || (typeof data === "string" ? data : "Salvo com sucesso!"));
     } catch (error) {
       // Exibir mensagem de erro
       toast.error(error.message);

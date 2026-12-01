@@ -62,11 +62,12 @@ const SuppliersForm = () => {
       }
 
       // Recuperar resposta da API
-      const { status, message } = response;
+      // a mensagem pode vir em "message" (nossa api) ou em "data" (api do professor)
+      const { message, data } = response;
+      // Exibir mensagem de sucesso
+      toast.success(message || (typeof data === "string" ? data : "Salvo com sucesso!"));
       // Redicionar para lista principal
       navigate("/fornecedores");
-      // Exibir mensagem de sucesso
-      toast.success(message);
     } catch (error) {
       // Exibir mensagem de erro
       toast.error(error.message);

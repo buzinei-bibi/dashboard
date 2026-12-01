@@ -72,7 +72,7 @@ const Home = () => {
                 ? { tipo: "ok", texto: "✓ conexão estabelecida!" }
                 : { tipo: "erro", texto: "✗ não foi possível conectar à api" },
             { tipo: "comando", texto: "he4rt stats --loja" },
-            { tipo: "titulo", texto: "He4rt Store — resumo" },
+            { tipo: "titulo", texto: "he4rt store — resumo" },
             { tipo: "stat", icone: "👥", rotulo: "clientes", valor: dados.clientes },
             { tipo: "stat", icone: "🚚", rotulo: "fornecedores", valor: dados.fornecedores },
             { tipo: "stat", icone: "📦", rotulo: "produtos", valor: dados.produtos },
